@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # BMPC Employee Attendance and Event Voting System
 
 Production-oriented web application for Barbaza Multi-Purpose Cooperative employee attendance, event attendance sessions, and secure event-based voting.
@@ -83,3 +84,6 @@ npm run build
 - Attendance and voting validations are enforced by PostgreSQL functions.
 - Public voting pages must use secure RPC or Edge Functions, never direct anonymous table access.
 - Voting PINs must be hashed. Plain text PIN storage is prohibited.
+=======
+# staffattendance
+>>>>>>> fd4aa120b41df3a2c6f855d9bb8448006dcd8912
