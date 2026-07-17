@@ -74,6 +74,8 @@ Phase 2: Employee masterlist, manual CRUD, archiving, Excel import, import histo
 
 Phase 3: Events, attendance sessions, encoder assignment, attendance logging, attendance dashboard, exports.
 
+Current Phase 3 coverage includes event list, create, edit, detail, duplicate, archive, attendance session management, attendance logging through secure RPCs, and attendance reports with database-side summary RPCs.
+
 Phase 4: Voting categories, candidate management, voter credentials, verification, vote submission, results.
 
 Phase 5: Audit logs, reporting, RLS hardening, Storage policies, performance checks, user acceptance testing.

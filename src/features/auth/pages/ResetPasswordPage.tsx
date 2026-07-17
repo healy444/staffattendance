@@ -2,8 +2,10 @@ import { Alert, Button, Card, Form, Input, Typography } from 'antd';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../../../lib/supabase';
+import { useAuth } from '../AuthContext';
 
 export function ResetPasswordPage() {
+  const { profile, refreshProfile } = useAuth();
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -14,6 +16,22 @@ export function ResetPasswordPage() {
     setError(null);
     setMessage(null);
     const { error: updateError } = await supabase.auth.updateUser({ password });
+
+    if (!updateError && profile?.must_change_password) {
+      const { error: profileError } = await supabase
+        .from('profiles')
+        .update({ must_change_password: false })
+        .eq('id', profile.id);
+
+      if (profileError) {
+        setSubmitting(false);
+        setError(profileError.message);
+        return;
+      }
+
+      await refreshProfile();
+    }
+
     setSubmitting(false);
 
     if (updateError) {

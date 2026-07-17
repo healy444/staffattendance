@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # BMPC Employee Attendance and Event Voting System
 
 Production-oriented web application for Barbaza Multi-Purpose Cooperative employee attendance, event attendance sessions, and secure event-based voting.
@@ -14,7 +13,7 @@ Production-oriented web application for Barbaza Multi-Purpose Cooperative employ
 
 ## Current Status
 
-This repository contains the Phase 1 foundation:
+This repository contains the Phase 1 foundation, employee management, event management, attendance logging, and attendance reporting slices:
 
 - Vite React TypeScript app shell
 - Ant Design theme and responsive admin layout
@@ -23,10 +22,17 @@ This repository contains the Phase 1 foundation:
 - Protected route structure
 - Initial role checks
 - Public voting route stub
-- Initial SQL schema migration and seed script
+- Employee masterlist page with search, filters, pagination, add/edit, archive, and restore
+- Excel employee import page with `.xlsx` parsing, preview, validation, duplicate detection, import modes, rejected-row CSV export, and import history
+- Employee detail page with attendance and voting participation history
+- Event management pages with event list, create, edit, duplicate, archive, and event detail views
+- Attendance session management with create, edit, cancel, open/closed status, and eligibility flags
+- Attendance logging screen using secure Supabase RPCs for mark and void operations
+- Event attendance reporting dashboard with database RPC totals, branch breakdowns, charts, records table, and CSV export
+- SQL migrations and seed script
 - Architecture, schema, RLS, workflow, deployment, and testing documentation
 
-The next phase is Employee Management and Excel Import.
+The next phase is voting category and candidate management.
 
 ## Prerequisites
 
@@ -65,7 +71,7 @@ npm run build
 ## Supabase Setup
 
 1. Create a Supabase project.
-2. Run the SQL files in `supabase/migrations` in filename order.
+2. Run the SQL files in `supabase/migrations` in filename order, or use `npx supabase db push` after linking the project.
 3. Configure Auth redirect URLs:
    - `http://localhost:5173/reset-password`
    - your production reset-password URL
@@ -84,6 +90,3 @@ npm run build
 - Attendance and voting validations are enforced by PostgreSQL functions.
 - Public voting pages must use secure RPC or Edge Functions, never direct anonymous table access.
 - Voting PINs must be hashed. Plain text PIN storage is prohibited.
-=======
-# staffattendance
->>>>>>> fd4aa120b41df3a2c6f855d9bb8448006dcd8912

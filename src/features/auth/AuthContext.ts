@@ -6,6 +6,7 @@ export interface AuthContextValue {
   session: Session | null;
   user: User | null;
   profile: Profile | null;
+  authError: string | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;

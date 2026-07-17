@@ -2,11 +2,8 @@ import {
   AuditOutlined,
   CalendarOutlined,
   DashboardOutlined,
-  FileExcelOutlined,
-  FileTextOutlined,
   SettingOutlined,
   TeamOutlined,
-  TrophyOutlined,
   UserOutlined,
 } from '@ant-design/icons';
 import { Avatar, Breadcrumb, Button, Dropdown, Layout, Menu, Space, Typography, theme } from 'antd';
@@ -31,11 +28,7 @@ export function AppLayout() {
     const baseItems: MenuProps['items'] = [
       { key: '/dashboard', icon: <DashboardOutlined />, label: <Link to="/dashboard">Dashboard</Link> },
       { key: '/employees', icon: <TeamOutlined />, label: <Link to="/employees">Employees</Link> },
-      { key: '/employees/import', icon: <FileExcelOutlined />, label: <Link to="/employees/import">Employee Import</Link> },
       { key: '/events', icon: <CalendarOutlined />, label: <Link to="/events">Events</Link> },
-      { key: '/events/attendance', icon: <FileTextOutlined />, label: <Link to="/events">Attendance</Link> },
-      { key: '/events/voting', icon: <TrophyOutlined />, label: <Link to="/events">Voting</Link> },
-      { key: '/events/reports', icon: <FileTextOutlined />, label: <Link to="/events">Reports</Link> },
     ];
 
     if (canAccessAdminModule(profile?.role)) {

@@ -1,10 +1,13 @@
 # Excel Import Guide
 
-Accepted formats:
+Current accepted format:
 
 - `.xlsx`
+
+Planned formats:
+
 - `.xls`
-- `.csv` in a later enhancement
+- `.csv`
 
 Required logical fields:
 
@@ -15,4 +18,4 @@ Required logical fields:
 
 Supported header variants include Employee ID, Employee Number, ID No., Full Name, Branch, Business Unit, and BU/Branch.
 
-The import workflow must parse, preview, map columns, validate rows, detect duplicates, confirm import behavior, and record import history. Rejected rows must be downloadable with validation errors.
+The import workflow parses, previews, auto-maps supported header aliases, validates rows, detects duplicates, confirms import behavior, and records import history. Rejected rows are downloadable as CSV with validation errors.

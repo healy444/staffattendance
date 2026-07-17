@@ -1,12 +1,26 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { AppLayout } from '../components/layout/AppLayout';
+import { AuditLogsPage } from '../features/audit/pages/AuditLogsPage';
+import { AttendanceLoggingPage } from '../features/attendance/pages/AttendanceLoggingPage';
+import { AttendanceSessionsPage } from '../features/attendance/pages/AttendanceSessionsPage';
 import { ProtectedRoute } from '../features/auth/ProtectedRoute';
 import { ForgotPasswordPage } from '../features/auth/pages/ForgotPasswordPage';
 import { LoginPage } from '../features/auth/pages/LoginPage';
 import { ResetPasswordPage } from '../features/auth/pages/ResetPasswordPage';
 import { AttendanceDashboardPage } from '../features/dashboards/pages/AttendanceDashboardPage';
-import { ModulePage } from '../features/shared/ModulePage';
+import { EmployeeDetailPage } from '../features/employees/pages/EmployeeDetailPage';
+import { EmployeeImportPage } from '../features/employees/pages/EmployeeImportPage';
+import { EmployeesPage } from '../features/employees/pages/EmployeesPage';
+import { EventCreatePage } from '../features/events/pages/EventCreatePage';
+import { EventDetailPage } from '../features/events/pages/EventDetailPage';
+import { EventEditPage } from '../features/events/pages/EventEditPage';
+import { EventsPage } from '../features/events/pages/EventsPage';
+import { EventReportsPage } from '../features/reports/pages/EventReportsPage';
+import { SettingsPage } from '../features/settings/pages/SettingsPage';
+import { UsersPage } from '../features/users/pages/UsersPage';
 import { VoteVerifyPage } from '../features/voting/pages/VoteVerifyPage';
+import { VotingCategoriesPage } from '../features/voting/pages/VotingCategoriesPage';
+import { VotingResultsPage } from '../features/voting/pages/VotingResultsPage';
 
 export const router = createBrowserRouter([
   {
@@ -36,22 +50,22 @@ export const router = createBrowserRouter([
         element: <AppLayout />,
         children: [
           { path: '/dashboard', element: <AttendanceDashboardPage /> },
-          { path: '/employees', element: <ModulePage moduleName="Employee Masterlist" /> },
-          { path: '/employees/import', element: <ModulePage moduleName="Excel Employee Import" /> },
-          { path: '/employees/:employeeId', element: <ModulePage moduleName="Employee Profile" /> },
-          { path: '/events', element: <ModulePage moduleName="Event Management" /> },
-          { path: '/events/create', element: <ModulePage moduleName="Create Event" /> },
-          { path: '/events/:eventId', element: <ModulePage moduleName="Event Details" /> },
-          { path: '/events/:eventId/edit', element: <ModulePage moduleName="Edit Event" /> },
-          { path: '/events/:eventId/attendance', element: <ModulePage moduleName="Attendance Sessions" /> },
-          { path: '/events/:eventId/attendance/:sessionId', element: <ModulePage moduleName="Attendance Logging" /> },
-          { path: '/events/:eventId/voting', element: <ModulePage moduleName="Event Voting" /> },
-          { path: '/events/:eventId/voting/categories', element: <ModulePage moduleName="Voting Categories" /> },
-          { path: '/events/:eventId/voting/results', element: <ModulePage moduleName="Voting Results" /> },
-          { path: '/events/:eventId/reports', element: <ModulePage moduleName="Event Reports" /> },
-          { path: '/users', element: <ModulePage moduleName="User Management" requiredRole="super_admin" /> },
-          { path: '/audit-logs', element: <ModulePage moduleName="Audit Logs" /> },
-          { path: '/settings', element: <ModulePage moduleName="System Settings" requiredRole="super_admin" /> },
+          { path: '/employees', element: <EmployeesPage /> },
+          { path: '/employees/import', element: <EmployeeImportPage /> },
+          { path: '/employees/:employeeId', element: <EmployeeDetailPage /> },
+          { path: '/events', element: <EventsPage /> },
+          { path: '/events/create', element: <EventCreatePage /> },
+          { path: '/events/:eventId', element: <EventDetailPage /> },
+          { path: '/events/:eventId/edit', element: <EventEditPage /> },
+          { path: '/events/:eventId/attendance', element: <AttendanceSessionsPage /> },
+          { path: '/events/:eventId/attendance/:sessionId', element: <AttendanceLoggingPage /> },
+          { path: '/events/:eventId/voting', element: <VotingCategoriesPage /> },
+          { path: '/events/:eventId/voting/categories', element: <VotingCategoriesPage /> },
+          { path: '/events/:eventId/voting/results', element: <VotingResultsPage /> },
+          { path: '/events/:eventId/reports', element: <EventReportsPage /> },
+          { path: '/users', element: <UsersPage /> },
+          { path: '/audit-logs', element: <AuditLogsPage /> },
+          { path: '/settings', element: <SettingsPage /> },
         ],
       },
     ],

@@ -17,9 +17,19 @@
 - Blank rows
 - Update existing employees
 - Import new employees only
+- Download rejected rows
+- Recent import history updates after import
 
 ## Attendance
 
+- Event creation
+- Event schedule validation
+- Event editing
+- Event duplicate flow
+- Event archiving
+- Attendance session creation
+- Attendance session editing
+- Attendance session cancellation
 - Open session submission
 - Closed session submission
 - Submission before opening time
@@ -28,6 +38,9 @@
 - Unassigned encoder
 - Correction history
 - Voiding history
+- Attendance report summary loads
+- Attendance by branch chart loads
+- Attendance CSV export
 
 ## Voting
 

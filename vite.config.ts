@@ -12,6 +12,7 @@ export default defineConfig({
           supabase: ['@supabase/supabase-js'],
           charts: ['recharts'],
           forms: ['react-hook-form', '@hookform/resolvers', 'zod'],
+          excel: ['exceljs'],
         },
       },
     },

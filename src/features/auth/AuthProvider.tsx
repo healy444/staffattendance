@@ -7,6 +7,7 @@ import { AuthContext, type AuthContextValue } from './AuthContext';
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [authError, setAuthError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   const loadProfile = useCallback(async (userId: string) => {
@@ -21,6 +22,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       throw new Error('This account is inactive. Please contact a system administrator.');
     }
 
+    setAuthError(null);
     setProfile(data);
   }, []);
 
@@ -46,6 +48,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           await loadProfile(data.session.user.id);
         }
       })
+      .catch((error: unknown) => {
+        if (!mounted) return;
+        setProfile(null);
+        setAuthError(error instanceof Error ? error.message : 'Unable to load your user profile.');
+      })
       .finally(() => {
         if (mounted) setLoading(false);
       });
@@ -56,9 +63,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setSession(nextSession);
       if (!nextSession?.user) {
         setProfile(null);
+        setAuthError(null);
         return;
       }
-      void loadProfile(nextSession.user.id);
+      void loadProfile(nextSession.user.id).catch((error: unknown) => {
+        setProfile(null);
+        setAuthError(error instanceof Error ? error.message : 'Unable to load your user profile.');
+      });
     });
 
     return () => {
@@ -90,12 +101,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       session,
       user: session?.user ?? null,
       profile,
+      authError,
       loading,
       signIn,
       signOut,
       refreshProfile,
     }),
-    [loading, profile, refreshProfile, session, signIn, signOut],
+    [authError, loading, profile, refreshProfile, session, signIn, signOut],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

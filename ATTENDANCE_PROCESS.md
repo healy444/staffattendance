@@ -10,4 +10,9 @@
 8. Corrections are stored in `attendance_record_history`.
 9. Attendance dashboards and reports use SQL views/RPCs, not browser-only totals.
 
-The authoritative submission path is `mark_employee_attendance`.
+The authoritative submission path is `mark_employee_attendance`. The frontend attendance logging screen calls this RPC rather than inserting attendance rows directly.
+
+Attendance reports use database RPCs:
+
+- `get_event_attendance_summary`
+- `get_event_attendance_by_branch`
